@@ -61,7 +61,8 @@
 <header class="logo-header"><h1><img src="logo.jpg" alt="Address Rescue" style="width:100%; max-width:250px; height:auto; display:block; margin:0 auto;"></h1></header>
 
 <div class="section">
-  <h2>To find a complete address, enter it below</h2>
+  <h2>Check an address before you mail it</h2>
+  <p class="note" style="margin:2px 0 10px">A missing unit means a returned piece, wasted postage, and a reship. Check it here first.</p>
   <label for="f-name">Name</label>
   <input id="f-name" autocomplete="off">
   <label for="f-street">Street address (no unit)</label>
@@ -80,7 +81,7 @@
       <input id="f-zip" autocomplete="off" inputmode="numeric" maxlength="10">
     </div>
   </div>
-  <button class="big" id="mineBtn" style="margin-top:16px">Find completed address</button>
+  <button class="big" id="mineBtn" style="margin-top:16px">Check this address</button>
   <div id="mineStatus" class="note" style="margin-top:8px"></div>
   <div id="mineProg"><div id="mineProgFill"></div></div>
   <div id="mineResult"></div><div id="finderDetails"></div>
@@ -91,7 +92,7 @@
 </div>
 
 <div class="section">
-  <h2>Or scan to read the address</h2>
+  <h2>Or scan it from the envelope</h2>
   <div id="camWrap" style="display:none">
     <div class="videobox">
       <video id="cam" playsinline muted style="width:100%; border-radius:10px; background:#000; display:block"></video>
@@ -111,7 +112,7 @@
 
 
 <p class="note">Privacy: the photo is read right here on your phone and is never uploaded or stored. The app keeps anonymous counts of visits and searches (no names, no addresses) just to measure use.</p>
-<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v38</p>
+<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v39</p>
 
 <link rel="preconnect" href="https://address-rescue-search.addressrescue.workers.dev">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -633,7 +634,7 @@ function fillResult(best, bestScore){
   }
   var summary;
   if(notes.length) summary = notes.join(" ");
-  else if(bestScore >= 13) summary = "Scan read into the fields above. Check them, then tap Find completed address.";
+  else if(bestScore >= 13) summary = "Scan read into the fields above. Check them, then tap Check this address.";
   else summary = "That scan read is shaky, so double-check every field above before you search.";
   if(bestScore < 13 && notes.length) summary = "Shaky read, so double-check every field. " + summary;
   var ms = $("mineStatus"); if(ms) ms.textContent = summary;
@@ -1041,7 +1042,7 @@ async function runMiner(){
     var head = document.createElement("div");
     head.style.cssText = "font-size:42px; font-weight:800; line-height:1.1; color:#0f2440";
     head.textContent = top.unit;
-    card.appendChild(head); var verifyNote = document.createElement("div"); verifyNote.style.cssText = "font-size:13px; font-weight:600; color:#33415c; margin:6px 0 8px"; verifyNote.textContent = "These are suggestions from public records and the web. Verify the unit before you deliver."; card.appendChild(verifyNote);
+    card.appendChild(head); var verifyNote = document.createElement("div"); verifyNote.style.cssText = "font-size:13px; font-weight:600; color:#33415c; margin:6px 0 8px"; verifyNote.textContent = "These are suggestions from public records and the web. Verify the unit before you mail it."; card.appendChild(verifyNote);
     var tierEl = document.createElement("div");
     tierEl.style.cssText = "font-size:14px; margin:4px 0 8px";
     tierEl.textContent = tier;
@@ -1056,7 +1057,7 @@ async function runMiner(){
     row.style.cssText = "display:flex; gap:8px; margin-top:10px";
     var acc = document.createElement("button");
     acc.className = "go"; acc.style.flex = "1"; acc.textContent = "Use unit " + top.unit;
-    acc.addEventListener("click", function(){ userActed = true; var cStreet = splitUnit($("f-street").value.trim()).street; out.innerHTML = ""; var lines = [$("f-name").value.trim(), cStreet + " Apt " + top.unit, $("f-city").value.trim() + ", " + $("f-state").value.trim().toUpperCase() + " " + $("f-zip").value.trim()]; lines.forEach(function(l){ var d = document.createElement("div"); d.textContent = l; out.appendChild(d); }); var vNote = document.createElement("div"); vNote.style.cssText = "font-size:13px; font-weight:600; color:#33415c; margin:6px 0 8px"; vNote.textContent = "These are suggestions from public records and the web. Verify the unit before you deliver."; out.appendChild(vNote); out.appendChild(buildFeedback()); st.textContent = ""; });
+    acc.addEventListener("click", function(){ userActed = true; var cStreet = splitUnit($("f-street").value.trim()).street; out.innerHTML = ""; var lines = [$("f-name").value.trim(), cStreet + " Apt " + top.unit, $("f-city").value.trim() + ", " + $("f-state").value.trim().toUpperCase() + " " + $("f-zip").value.trim()]; lines.forEach(function(l){ var d = document.createElement("div"); d.textContent = l; out.appendChild(d); }); var vNote = document.createElement("div"); vNote.style.cssText = "font-size:13px; font-weight:600; color:#33415c; margin:6px 0 8px"; vNote.textContent = "These are suggestions from public records and the web. Verify the unit before you mail it."; out.appendChild(vNote); out.appendChild(buildFeedback()); st.textContent = ""; });
     var dis = document.createElement("button");
     dis.className = "ghost"; dis.style.flex = "1"; dis.textContent = "Dismiss";
     dis.addEventListener("click", function(){ userActed = true; out.innerHTML = ""; st.textContent = "Suggestion dismissed."; });
