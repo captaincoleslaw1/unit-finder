@@ -111,8 +111,8 @@
 
 
 
-<p class="note">Privacy: the photo is read right here on your phone and is never uploaded or stored. The app keeps anonymous counts of visits and searches (no names, no addresses) just to measure use.</p>
-<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v39</p>
+<p class="note">Privacy: the photo is read right here on your phone and is never uploaded or stored. The app keeps anonymous counts of visits and searches, and which site sent you here (no names, no addresses), just to measure use.</p>
+<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v40</p>
 
 <link rel="preconnect" href="https://address-rescue-search.addressrescue.workers.dev">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -909,7 +909,13 @@ function arVisitorId(){
 }
 function arStats(type){
   try {
-    var payload = JSON.stringify({ type: type, v: arVisitorId() });
+    var body = { type: type, v: arVisitorId() };
+    if(type === "visit"){
+      var ref = "";
+      try { if(document.referrer) ref = new URL(document.referrer).hostname; } catch(e){}
+      body.ref = ref;
+    }
+    var payload = JSON.stringify(body);
     if(navigator.sendBeacon){
       navigator.sendBeacon(STATS_ENDPOINT, new Blob([payload], { type: "text/plain;charset=UTF-8" }));
     } else {
