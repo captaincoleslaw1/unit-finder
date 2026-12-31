@@ -111,8 +111,8 @@
 
 
 
-<p class="note">Privacy: the photo is read right here on your phone and is never uploaded or stored. The app keeps anonymous counts of visits and searches, and which site sent you here (no names, no addresses), just to measure use.</p>
-<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v40</p>
+<p class="note">Privacy: the photo is read right here on your phone and is never uploaded or stored. The app keeps anonymous counts of visits and searches, which site sent you here, and what kind of browser you use (no names, no addresses), just to measure use.</p>
+<p class="note" style="font-size:12px; margin-top:14px">Disclaimer: Address Rescue suggests possible address completions from public sources. Results can be incomplete, outdated, or wrong, and are not guaranteed. Always verify an address before relying on it. Address Rescue is an independent tool and is not affiliated with or endorsed by the US Postal Service.</p><p class="ver">Address Rescue v41</p>
 
 <link rel="preconnect" href="https://address-rescue-search.addressrescue.workers.dev">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -907,6 +907,19 @@ function arVisitorId(){
     return id;
   } catch(e){ return ""; }
 }
+function arBrowserKind(){
+  try {
+    var ua = navigator.userAgent || "";
+    if(navigator.webdriver || /bot|crawl|spider|headless|preview|facebookexternalhit|whatsapp|telegram|slackbot|discordbot|twitterbot|linkedinbot|pinterest|semrush|ahrefs|bytespider|gptbot|claudebot|ccbot|amazonbot|applebot|petalbot|yandex|baidu/i.test(ua)) return "bot";
+    if(/iPhone|iPod/i.test(ua)) return "iphone";
+    if(/iPad/i.test(ua)) return "ipad";
+    if(/Android/i.test(ua)) return "android";
+    if(/Windows/i.test(ua)) return "windows";
+    if(/Macintosh|Mac OS X/i.test(ua)) return "mac";
+    if(/Linux/i.test(ua)) return "linux";
+    return "other";
+  } catch(e){ return "other"; }
+}
 function arStats(type){
   try {
     var body = { type: type, v: arVisitorId() };
@@ -914,6 +927,7 @@ function arStats(type){
       var ref = "";
       try { if(document.referrer) ref = new URL(document.referrer).hostname; } catch(e){}
       body.ref = ref;
+      body.br = arBrowserKind();
     }
     var payload = JSON.stringify(body);
     if(navigator.sendBeacon){
